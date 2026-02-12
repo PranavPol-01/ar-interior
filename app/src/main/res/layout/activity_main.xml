@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <io.github.sceneview.ar.ARSceneView
+        android:id="@+id/sceneView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <!-- Center Reticle -->
+    <View
+        android:id="@+id/placementReticle"
+        android:layout_width="10dp"
+        android:layout_height="10dp"
+        android:layout_gravity="center"
+        android:background="#FFFFFF"
+        android:alpha="0.7"
+        android:visibility="gone"/>
+
+    <!-- Status / instruction text -->
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="80dp"
+        android:text="Point camera at floor"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:background="#88000000"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"/>
+
+    <!-- Measurement label overlay -->
+    <TextView
+        android:id="@+id/measurementText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="130dp"
+        android:textColor="#FFD700"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:background="#88000000"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:visibility="gone"/>
+
+    <!-- Top action bar -->
+    <HorizontalScrollView
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="#CC000000"
+        android:paddingTop="32dp"
+        android:paddingBottom="4dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <Button
+                android:id="@+id/btnUndo"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:text="↩ Undo"
+                android:textSize="14sp"
+                android:backgroundTint="#555555"
+                android:textColor="#FFFFFF"
+                android:layout_margin="4dp"/>
+
+            <Button
+                android:id="@+id/btnRedo"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:text="↪ Redo"
+                android:textSize="14sp"
+                android:backgroundTint="#555555"
+                android:textColor="#FFFFFF"
+                android:layout_margin="4dp"/>
+
+            <Button
+                android:id="@+id/btnDelete"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:text="🗑 Delete"
+                android:textSize="14sp"
+                android:backgroundTint="#CC3333"
+                android:textColor="#FFFFFF"
+                android:layout_margin="4dp"/>
+
+            <Button
+                android:id="@+id/btnMeasure"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:text="📏 Measure"
+                android:textSize="14sp"
+                android:backgroundTint="#555555"
+                android:textColor="#FFFFFF"
+                android:layout_margin="4dp"/>
+
+            <Button
+                android:id="@+id/btnWalls"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:text="🧱 Walls"
+                android:textSize="14sp"
+                android:backgroundTint="#555555"
+                android:textColor="#FFFFFF"
+                android:layout_margin="4dp"/>
+
+            <Button
+                android:id="@+id/btnAI"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:text="🤖 AI Suggest"
+                android:textSize="14sp"
+                android:backgroundTint="#336699"
+                android:textColor="#FFFFFF"
+                android:layout_margin="4dp"/>
+
+            <Button
+                android:id="@+id/btnExport"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:text="📤 Export"
+                android:textSize="14sp"
+                android:backgroundTint="#555555"
+                android:textColor="#FFFFFF"
+                android:layout_margin="4dp"/>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Rotation Slider (hidden by default) -->
+    <LinearLayout
+        android:id="@+id/editControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="170dp"
+        android:gravity="center_horizontal"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/btnDone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✅ Done"
+            android:backgroundTint="#4CAF50"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp"/>
+
+        <SeekBar
+            android:id="@+id/rotationSlider"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:max="360"
+            android:progress="0"
+            android:progressDrawable="@android:drawable/progress_horizontal"
+            android:thumb="@android:drawable/btn_radio"/>
+    </LinearLayout>
+
+    <!-- Material color palette (hidden by default) -->
+    <HorizontalScrollView
+        android:id="@+id/materialPalette"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="110dp"
+        android:visibility="gone"
+        android:background="#AA000000"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Material: "
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/matWood"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#8B4513"
+                android:layout_margin="4dp"
+                android:text=""
+                android:contentDescription="Wood"/>
+
+            <Button
+                android:id="@+id/matWhite"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#F5F5F5"
+                android:layout_margin="4dp"
+                android:text=""
+                android:contentDescription="White"/>
+
+            <Button
+                android:id="@+id/matGray"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#808080"
+                android:layout_margin="4dp"
+                android:text=""
+                android:contentDescription="Gray"/>
+
+            <Button
+                android:id="@+id/matBlue"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#336699"
+                android:layout_margin="4dp"
+                android:text=""
+                android:contentDescription="Blue"/>
+
+            <Button
+                android:id="@+id/matRed"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#CC3333"
+                android:layout_margin="4dp"
+                android:text=""
+                android:contentDescription="Red"/>
+
+            <Button
+                android:id="@+id/matGreen"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#339933"
+                android:layout_margin="4dp"
+                android:text=""
+                android:contentDescription="Green"/>
+
+        </LinearLayout>
+
+    </HorizontalScrollView>
+
+    <!-- Bottom furniture selection bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:background="#CC000000"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="48dp">
+
+        <Button
+            android:id="@+id/btnDrawTable"
+            android:text="🪑 Table"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"/>
+
+        <Button
+            android:id="@+id/btnChair"
+            android:text="💺 Chair"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"/>
+
+        <Button
+            android:id="@+id/btnSofa"
+            android:text="🛋 Sofa"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"/>
+
+    </LinearLayout>
+
+</FrameLayout>
